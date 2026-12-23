@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samuel Chen portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a computer science student. Shows AI research on single-cell RNA sequencing with benchmark results, a published paper on food insecurity, teaching, skills and contact details. Pink and plum, with an interactive grid of genes and cells that shows which zeros should be filled in. Also a personal site, online resume or CV page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Samuel Chen, computer science student at NYU working on AI for single-cell genomics.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a28);--ink:light-dark(#2b1038,#fbe6ed);--soft:light-dark(#66506f,#cdb1c6);--field:light-dark(#f9bfd0,#3a1549);--red:light-dark(#d42a12,#ff7a5c);--line:light-dark(#dccbd9,#573366);--deep:light-dark(#2b1038,#f9bfd0);--ondeep:light-dark(#fff,#2b1038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:23px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.field{background:var(--field)}.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid var(--deep);background:var(--deep);color:var(--ondeep);font:600 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px max(5vw,18px) 0;background:var(--field)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+#top{padding-top:clamp(20px,3vw,44px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,76px);align-items:center}
+h1{font-size:clamp(46px,7.4vw,88px);line-height:.95}
+.hero>div>p{margin-top:22px;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+figure{margin:0}
+#types,.row{display:grid;grid-template-columns:62px repeat(12,minmax(0,1fr));align-items:center}
+#types{font-size:14px;font-weight:600;padding-bottom:8px}#types span{grid-column:span 4;padding-left:4px}#types span:first-child{grid-column:2/span 4}
+.row{font-size:13px}.row b{font-weight:600}
+.dot{aspect-ratio:1;display:grid;place-items:center}
+.dot:nth-child(5),.dot:nth-child(9){border-right:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.dot i{width:var(--s);height:var(--s);border-radius:50%;background:var(--ink);transition:width .35s,height .35s,background .35s}
+.dot.z i{width:20%;height:20%;background:none;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)}
+.dot.f i{width:var(--s);height:var(--s);background:var(--red);border:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--deep);margin-top:16px}
+.seg button{min-height:48px;padding:6px 8px;border:0;border-left:2px solid var(--deep);background:none;color:var(--ink);font:600 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.seg button:first-child{border-left:0}.seg [aria-pressed=true]{background:var(--deep);color:var(--ondeep)}
+figcaption{margin-top:12px;font-size:15px;min-height:4.7em}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}nav{column-gap:18px}nav a{font-size:15px}nav a:first-child{width:100%}}
+</style>
+<nav aria-label="Main"><a href="#top">Samuel Chen</a><a href="#safefusion">Research</a><a href="#paper">Publication</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></nav>
+<header class="band field" id="top"><div class="in hero">
+ <div>
+  <h1>Samuel Chen</h1>
+  <p>I’m a computer science student at NYU. I test whether AI models for single-cell genomics are recovering real biology or making it up.</p>
+  <p>I’m looking for a summer 2027 internship in AI, machine learning or software engineering, in Chicago, New York or remote.</p>
+  <div class="acts"><a class="btn" href="#safefusion">See the research</a><a class="btn line" href="https://github.com/HurricaneOne">GitHub</a></div>
+ </div>
+ <figure>
+  <div id="types" aria-hidden="true"><span>T cells</span><span>B cells</span><span>Monocytes</span></div>
+  <div id="grid" role="img" aria-label="Grid of 11 genes across 12 cells. Filled dots are gene activity; small hollow dots are zeros."></div>
+  <div class="seg" role="group" aria-label="How to treat the zeros"><button id="m-raw" aria-pressed="false">Raw reading</button><button id="m-all" aria-pressed="false">Fill every zero</button><button id="m-safe" aria-pressed="true">Fill false zeros</button></div>
+  <figcaption id="cap" aria-live="polite">The goal: restore the readings the sequencer missed (red), and leave genes that are truly off alone. Simplified illustration, simulated data.</figcaption>
+ </figure>
+</div></header>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,76px);align-items:end}
+.lead p{font-size:18px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3.5vw,52px);margin-top:clamp(36px,5vw,64px)}
+.work>div{border-top:3px solid var(--ink);padding-top:16px}.work p{margin-top:10px}
+.res{margin-top:clamp(40px,5vw,68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,76px)}
+.res h3+p{margin:6px 0 16px;font-size:16px}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:8px}
+.bar div{background:color-mix(in srgb,var(--ink) 9%,transparent)}.bar i{display:block;height:34px;background:var(--line)}
+.bar.me i{background:var(--red)}.bar .big{font-size:23px}.bar.me{font-weight:600}
+.foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:36px}.foot p{flex:1 1 340px;font-size:16px}
+@media(max-width:680px){.lead,.work,.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="safefusion"><div class="in">
+ <div class="lead"><h2>SafeFusion: checking what an AI fills in</h2>
+ <p>Single-cell sequencing often reads zero for a gene that was actually active. SafeFusion is an AI method that fills those gaps. Since May 2026 I’ve worked with Professor Lakshmi Subramanian in NYU’s computer science department to find out how far it can be trusted.</p></div>
+ <div class="work">
+  <div><h3>Built the benchmark</h3><p>A Python pipeline that compares SafeFusion with scVI, a deep-learning baseline, on about 20,000 cells. CRISPR knockouts supply the ground truth: we know which genes were switched off.</p></div>
+  <div><h3>Caught a test grading itself</h3><p>One validation file had been generated from the very labels it was meant to check. I traced the cause, rebuilt the test from real protein measurements and confirmed the fix three independent ways.</p></div>
+  <div><h3>Tried to break the result</h3><p>I ran a promising signal through controls across about 21,000 genes and 12,000 cells. It held up against sequencing depth and gene identity, and I reported it as modest supporting evidence.</p></div>
+ </div>
+ <div class="res">
+  <div><h3>Keeps the downstream signal intact</h3><p class="soft">Correlation of gene-expression changes with the original data. 1 is a perfect match.</p>
+   <div class="bar me"><span>SafeFusion</span><div><i style="width:99.5%"></i></div><span class="big">0.995</span></div>
+   <div class="bar"><span>scVI</span><div><i style="width:80.4%"></i></div><span class="big">0.804</span></div></div>
+  <div><h3>About level on protein evidence</h3><p class="soft">ROC-AUC on the rebuilt test. 0.5 is chance, 1 is perfect.</p>
+   <div class="bar me"><span>SafeFusion</span><div><i style="width:73.2%"></i></div><span class="big">0.732</span></div>
+   <div class="bar"><span>scVI</span><div><i style="width:72.7%"></i></div><span class="big">0.727</span></div></div>
+ </div>
+ <div class="foot"><a class="btn" href="https://github.com/HurricaneOne/safe-fusion-stn/tree/samuel-eccite-validation">View the code on GitHub</a><p class="soft">The validation and debugging are my work. The model-training code is the lab’s. A journal submission is in progress.</p></div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3.5vw,52px);margin:clamp(36px,5vw,60px) 0 36px}
+.facts .big{font-size:clamp(46px,6.4vw,76px);display:block;margin-bottom:10px}
+@media(max-width:680px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band field" id="paper"><div class="in">
+ <div class="lead"><h2>Are there people starving in a rich community?</h2>
+ <p>My first published paper is a case study of food pantries on Illinois’s North Shore, one of the wealthier parts of the Chicago area. I designed the study, ran the interviews, analyzed the data and wrote it up between November 2023 and May 2024.</p></div>
+ <div class="facts">
+  <div><span class="big">20 hours</span><p>of observation at the Northfield Township Food Pantry, alongside interviews with pantry staff, volunteers and clients</p></div>
+  <div><span class="big">880</span><p>families visiting that pantry in a typical month, out of about 1,200 it serves</p></div>
+  <div><span class="big">1 in 5</span><p>township residents estimated not to know the pantry exists</p></div>
+ </div>
+ <div class="foot"><a class="btn" href="https://www.curieuxacademicjournal.com/_files/ugd/99711c_404a9d84608f4cb481ecc13eb3a6f342.pdf">Read it in Curieux Academic Journal</a><p>The full issue opens as a PDF. The paper starts on page 549.</p></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px clamp(32px,6vw,92px)}
+.job{border-top:1px solid var(--line);padding:20px 0}.two h2{margin-bottom:26px;font-size:clamp(30px,3.6vw,40px)}
+.job p{margin-top:8px}.job .soft{margin-top:3px;font-size:16px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teaching"><div class="in two">
+ <div><h2>Teaching and community</h2>
+  <div class="job"><h3>Math and Chinese tutor</h3><p class="soft">New Trier Academic Assistance Center, Sept 2023 to June 2025</p><p>Led one-on-one sessions with custom study plans and exam prep, finding each student’s weak spots and trying different ways to explain them.</p></div>
+  <div class="job"><h3>Teaching assistant, Internet of Things summer camp</h3><p class="soft">University of Illinois at Urbana-Champaign, June 2023</p><p>Planned and taught daily lessons with professors, and helped students debug Raspberry Pi hardware and software.</p></div>
+  <div class="job"><h3>Volunteering</h3><p class="soft">2019 to 2025</p><p>Packed food with Feed My Starving Children, coordinated donations at the Northfield Township Food Pantry, and organized survey data in Excel for the Red Cross to suggest process improvements.</p></div>
+ </div>
+ <div><h2>Background</h2>
+  <div class="job"><h3>New York University</h3><p class="soft">B.S. in Computer Science, expected May 2029</p><p>Data Structures, Computer Systems Organization, Basic Algorithms, Operating Systems</p></div>
+  <div class="job"><h3>Languages I code in</h3><p>Python, Java, C</p></div>
+  <div class="job"><h3>Tools I use</h3><p>pandas, scanpy, anndata, Git, Docker</p></div>
+  <div class="job"><h3>Languages I speak</h3><p>English and Mandarin</p></div>
+ </div>
+</div></section>
+
+<style>
+#contact{background:var(--deep);color:var(--ondeep)}
+#contact .big{display:block;font-size:clamp(27px,6vw,68px);margin:20px 0 28px;width:fit-content}
+#contact .btn{background:var(--ondeep);color:var(--deep);border-color:var(--ondeep)}#contact .btn.line{background:none;color:var(--ondeep)}
+</style>
+<footer class="band" id="contact"><div class="in">
+ <h3>Hiring for summer 2027, or curious about the research? Email me.</h3>
+ <a class="big" href="mailto:sxc2009@nyu.edu">sxc2009@nyu.edu</a>
+ <div class="acts"><button class="btn" id="copy">Copy email</button><a class="btn line" href="https://github.com/HurricaneOne">GitHub</a></div>
+</div></footer>
+
+<script>
+{
+const genes=[['CD3D',0],['CD3E',0],['IL7R',0],['MS4A1',1],['CD79A',1],['CD19',1],['LYZ',2],['CD14',2],['S100A8',2],['B2M',3],['ACTB',3]];
+const missed=['0-1','1-3','2-0','2-2','3-5','4-7','5-4','5-6','6-9','7-8','7-11','8-10','9-2','9-6','10-4','10-9'];
+const grid=document.getElementById('grid');
+grid.innerHTML=genes.map(([g,t],r)=>`<div class="row"><b>${g}</b>${Array.from({length:12},(_,c)=>{
+  const on=t===3||t===Math.floor(c/4),kind=!on?'off':missed.includes(r+'-'+c)?'miss':'on';
+  const s=on?52+(r*7+c*13)%35:38+(r*5+c*11)%22;
+  return `<span class="dot" data-k="${kind}" style="--s:${s}%"><i></i></span>`}).join('')}</div>`).join('');
+const text={
+ raw:'What the sequencer reports. Some hollow dots are genes that are off; others were on, but missed. In the data they look the same.',
+ all:'Fill everything and the gaps close, but B-cell genes now appear in T cells. The model has invented biology.',
+ safe:'The goal: restore the readings the sequencer missed (red), and leave genes that are truly off alone.'};
+const show=m=>{
+ for(const d of grid.querySelectorAll('.dot')){const k=d.dataset.k,f=k!=='on'&&(m==='all'||m==='safe'&&k==='miss');
+  d.classList.toggle('f',f);d.classList.toggle('z',k!=='on'&&!f)}
+ for(const k in text)document.getElementById('m-'+k).setAttribute('aria-pressed',k===m);
+ document.getElementById('cap').textContent=text[m]+' Simplified illustration, simulated data.'};
+for(const k in text)document.getElementById('m-'+k).addEventListener('click',()=>show(k));
+show('safe');
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('sxc2009@nyu.edu');copy.textContent='Email copied'}catch{copy.textContent='Select the address above to copy'}setTimeout(()=>copy.textContent='Copy email',2500)});
+}
+</script>
+</body>
+</html>
